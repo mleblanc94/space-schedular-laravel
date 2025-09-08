@@ -14,7 +14,9 @@ return new class extends Migration
         Schema::table('spaces', function (Blueprint $table) {
             $table->string('name')->after('id');
             $table->unsignedInteger('capacity')->nullable();
-            $table-string('location')->nullable()
+            $table-string('location')->nullable();
+            $table->text('notes')->nullable();
+            $table->boolean('is_active')->default(true);
         });
     }
 
@@ -24,7 +26,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('spaces', function (Blueprint $table) {
-            //
+            $table->dropColumn(['name', 'capacity', 'location', 'notes', 'is_active']);
         });
     }
 };
